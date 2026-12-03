@@ -1,0 +1,5 @@
+﻿@model IEnumerable<VeterinerKlinikSistemi.Models.Hizmet>
+<div class="d-flex justify-content-between mb-3"><h2>Hizmetler</h2><a asp-action="Create" class="btn btn-primary">+ Yeni Ekle</a></div>
+<table class="table table-striped"><thead><tr><th>Ad</th><th>Açıklama</th><th>Ücret</th><th></th></tr></thead><tbody>
+@foreach (var i in Model) { <tr><td>@i.Ad</td><td>@i.Aciklama</td><td>@i.Ucret ₺</td><td><a asp-action="Edit" asp-route-id="@i.Id" class="btn btn-sm btn-warning">Düzenle</a> <a asp-action="Delete" asp-route-id="@i.Id" class="btn btn-sm btn-danger">Sil</a></td></tr> }
+</tbody></table>

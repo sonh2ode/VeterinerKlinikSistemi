@@ -1,0 +1,8 @@
+﻿@model VeterinerKlinikSistemi.Models.EvcilHayvan
+<h2>Evcil Hayvan Formu</h2><form method="post" class="col-md-6"><input type="hidden" asp-for="Id" />
+<div class="mb-3"><label asp-for="Ad"></label><input asp-for="Ad" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Tur"></label><input asp-for="Tur" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Cins"></label><input asp-for="Cins" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Yas"></label><input asp-for="Yas" class="form-control" /></div>
+<div class="mb-3"><label asp-for="SahipAdSoyad"></label><input asp-for="SahipAdSoyad" class="form-control" /></div>
+<button type="submit" class="btn btn-success">Kaydet</button> <a asp-action="Index" class="btn btn-secondary">Geri</a></form>

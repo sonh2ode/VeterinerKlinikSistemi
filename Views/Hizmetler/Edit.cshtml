@@ -1,0 +1,6 @@
+﻿@model VeterinerKlinikSistemi.Models.Hizmet
+<h2>Hizmet Formu</h2><form method="post" class="col-md-6"><input type="hidden" asp-for="Id" />
+<div class="mb-3"><label asp-for="Ad"></label><input asp-for="Ad" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Aciklama"></label><input asp-for="Aciklama" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Ucret"></label><input asp-for="Ucret" class="form-control" /></div>
+<button type="submit" class="btn btn-success">Kaydet</button> <a asp-action="Index" class="btn btn-secondary">Geri</a></form>

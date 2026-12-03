@@ -1,0 +1,5 @@
+﻿@model IEnumerable<VeterinerKlinikSistemi.Models.Randevu>
+<div class="d-flex justify-content-between mb-3"><h2>Randevular</h2><a asp-action="Create" class="btn btn-success">+ Yeni Randevu</a></div>
+<table class="table table-striped"><thead><tr><th>Tarih</th><th>Hasta</th><th>Veteriner</th><th>Hizmet</th><th>Not</th><th></th></tr></thead><tbody>
+@foreach (var i in Model) { <tr><td>@i.RandevuTarihi.ToString("dd.MM.yyyy HH:mm")</td><td>@i.EvcilHayvan?.Ad</td><td>@i.Veteriner?.AdSoyad</td><td>@i.Hizmet?.Ad</td><td>@i.Notlar</td><td><a asp-action="Delete" asp-route-id="@i.Id" class="btn btn-sm btn-danger">İptal</a></td></tr> }
+</tbody></table>

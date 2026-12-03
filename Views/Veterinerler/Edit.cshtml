@@ -1,0 +1,6 @@
+﻿@model VeterinerKlinikSistemi.Models.Veteriner
+<h2>Veteriner Formu</h2><form method="post" class="col-md-6"><input type="hidden" asp-for="Id" />
+<div class="mb-3"><label asp-for="AdSoyad"></label><input asp-for="AdSoyad" class="form-control" /></div>
+<div class="mb-3"><label asp-for="UzmanlikAlani"></label><input asp-for="UzmanlikAlani" class="form-control" /></div>
+<div class="mb-3"><label asp-for="Telefon"></label><input asp-for="Telefon" class="form-control" /></div>
+<button type="submit" class="btn btn-success">Kaydet</button> <a asp-action="Index" class="btn btn-secondary">Geri</a></form>
