@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinikSistemi.Data;
 using VeterinerKlinikSistemi.Models;
 namespace VeterinerKlinikSistemi.Controllers;
+[Authorize]
 public class RandevularController : Controller {
     private readonly ApplicationDbContext _c;
     public RandevularController(ApplicationDbContext c) => _c = c;

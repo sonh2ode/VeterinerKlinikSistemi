@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinikSistemi.Data;
 using VeterinerKlinikSistemi.Models;
 namespace VeterinerKlinikSistemi.Controllers;
+[Authorize]
 public class EvcilHayvanlarController : Controller {
     private readonly ApplicationDbContext _c;
     public EvcilHayvanlarController(ApplicationDbContext c) => _c = c;
