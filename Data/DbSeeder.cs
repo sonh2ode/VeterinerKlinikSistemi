@@ -28,28 +28,14 @@ public static class DbSeeder
                 await userManager.AddToRoleAsync(adminUser, "Admin");
         }
 
-        if (!context.Hizmetler.Any())
+        // Bozuk karakterli eski kayit varsa duzelt
+        var eskiHayvanlar = context.EvcilHayvanlar.ToList();
+        foreach (var h in eskiHayvanlar)
         {
-            context.Hizmetler.AddRange(
-                new Hizmet { Ad = "Genel Klinik Muayene", Aciklama = "Detaylı fiziksel kontrol, ateş ölçümü ve genel sağlık taraması", Ucret = 600 },
-                new Hizmet { Ad = "Karma Aşı Uygulaması", Aciklama = "Kedi ve köpekler için yıllık koruyucu karma aşı paketi", Ucret = 850 },
-                new Hizmet { Ad = "İç ve Dış Parazit Uygulaması", Aciklama = "Damla ve tablet formunda koruyucu parazit tedavisi", Ucret = 450 },
-                new Hizmet { Ad = "Diş Taşı Temizliği", Aciklama = "Ultrasonik cihaz ile ağrısız diş ve diş eti bakımı", Ucret = 1500 },
-                new Hizmet { Ad = "Mikroçip ve Pasaport Kaydı", Aciklama = "Bakanlık onaylı mikroçip takılması ve kimliklendirme", Ucret = 750 }
-            );
-            await context.SaveChangesAsync();
+            if (h.Tur.Contains("pek")) h.Tur = "Köpek";
+            if (h.Tur.Contains("Ku")) h.Tur = "Kuş";
         }
-
-        if (!context.Veterinerler.Any())
-        {
-            context.Veterinerler.AddRange(
-                new Veteriner { AdSoyad = "Vet. Hek. Ahmet Yılmaz", UzmanlikAlani = "Cerrahi ve Ortopedi", Telefon = "0532 111 22 33" },
-                new Veteriner { AdSoyad = "Vet. Hek. Zeynep Kaya", UzmanlikAlani = "İç Hastalıkları ve Dahiliye", Telefon = "0533 222 33 44" },
-                new Veteriner { AdSoyad = "Vet. Hek. Mehmet Demir", UzmanlikAlani = "Aşı, Parazit ve Koruyucu Hekimlik", Telefon = "0534 333 44 55" },
-                new Veteriner { AdSoyad = "Vet. Hek. Elif Arslan", UzmanlikAlani = "Egzotik Hayvanlar ve Dermatoloji", Telefon = "0535 444 55 66" }
-            );
-            await context.SaveChangesAsync();
-        }
+        if (eskiHayvanlar.Any()) await context.SaveChangesAsync();
 
         if (!context.EvcilHayvanlar.Any())
         {

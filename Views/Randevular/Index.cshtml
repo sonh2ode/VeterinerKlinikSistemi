@@ -1,5 +1,46 @@
 ﻿@model IEnumerable<VeterinerKlinikSistemi.Models.Randevu>
-<div class="d-flex justify-content-between mb-3"><h2>Randevular</h2><a asp-action="Create" class="btn btn-success">+ Yeni Randevu</a></div>
-<table class="table table-striped"><thead><tr><th>Tarih</th><th>Hasta</th><th>Veteriner</th><th>Hizmet</th><th>Not</th><th></th></tr></thead><tbody>
-@foreach (var i in Model) { <tr><td>@i.RandevuTarihi.ToString("dd.MM.yyyy HH:mm")</td><td>@i.EvcilHayvan?.Ad</td><td>@i.Veteriner?.AdSoyad</td><td>@i.Hizmet?.Ad</td><td>@i.Notlar</td><td><a asp-action="Delete" asp-route-id="@i.Id" class="btn btn-sm btn-danger">İptal</a></td></tr> }
-</tbody></table>
+@{ ViewData["Title"] = "Randevular"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Randevular</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Yeni Randevu</a>
+</div>
+
+<form method="get" class="row g-2 mb-3 bg-light p-3 rounded border">
+    <div class="col-md-4">
+        <input type="text" name="arama" value="@ViewBag.Arama" class="form-control" placeholder="Hasta veya sahip adı ara..." />
+    </div>
+    <div class="col-md-4">
+        <select name="veterinerId" asp-items="ViewBag.Veterinerler" class="form-select">
+            <option value="">-- Tüm Veterinerler --</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-outline-primary me-1">Filtrele</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+    </div>
+</form>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Tarih / Saat</th>
+            <th>Evcil Hayvan</th>
+            <th>Veteriner Hekim</th>
+            <th>Hizmet</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.RandevuTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@item.EvcilHayvan?.Ad (@item.EvcilHayvan?.SahipAdSoyad)</td>
+            <td>@item.Veteriner?.AdSoyad</td>
+            <td>@item.Hizmet?.Ad</td>
+            <td><a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">İptal Et</a></td>
+        </tr>
+    }
+    </tbody>
+</table>
