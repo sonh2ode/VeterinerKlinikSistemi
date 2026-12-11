@@ -1,0 +1,32 @@
+﻿@model VeterinerKlinikSistemi.Models.Randevu
+@{ ViewData["Title"] = "Randevu Düzenle"; }
+
+<h2>Randevu Düzenle</h2>
+<hr />
+<form asp-action="Edit" method="post" class="col-md-6">
+    <input type="hidden" asp-for="Id" />
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="alert alert-danger fw-bold mb-3"></div>
+    }
+
+    <div class="mb-3">
+        <label asp-for="EvcilHayvanId" class="form-label">Evcil Hayvan</label>
+        <select asp-for="EvcilHayvanId" asp-items="ViewBag.EvcilHayvanId" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="VeterinerId" class="form-label">Veteriner Hekim</label>
+        <select asp-for="VeterinerId" asp-items="ViewBag.VeterinerId" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="HizmetId" class="form-label">Hizmet</label>
+        <select asp-for="HizmetId" asp-items="ViewBag.HizmetId" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="RandevuTarihi" class="form-label">Randevu Tarih ve Saati</label>
+        <input asp-for="RandevuTarihi" type="datetime-local" class="form-control" required />
+        <span asp-validation-for="RandevuTarihi" class="text-danger fw-bold"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Güncelle</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+</form>

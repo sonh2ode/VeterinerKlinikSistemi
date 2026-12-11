@@ -1,73 +1,66 @@
 ﻿@{
     ViewData["Title"] = "Ana Sayfa";
-    var hizmetler = ViewBag.Hizmetler as List<VeterinerKlinikSistemi.Models.Hizmet>;
 }
 
-<div class="p-5 mb-4 bg-light rounded-3 border shadow-sm">
-    <div class="container-fluid py-2">
-        <h1 class="display-5 fw-bold text-primary">🐾 PatiVet Veteriner Kliniği</h1>
-        <p class="col-md-8 fs-5 text-muted">
-            Minik dostlarınızın sağlığı için uzman veteriner hekim kadromuzla online randevu, muayene, aşılama ve hasta takip sistemi.
-        </p>
-        <div class="mt-3">
-            <a asp-controller="Randevular" asp-action="Create" class="btn btn-success btn-lg me-2">+ Hemen Randevu Al</a>
-            <a asp-controller="Veterinerler" asp-action="Index" class="btn btn-outline-primary btn-lg">Hekimlerimizi İncele</a>
-        </div>
-    </div>
-</div>
-
-<div class="row text-center mb-4">
-    <div class="col-md-3 mb-3">
-        <div class="card border-primary h-100 shadow-sm">
-            <div class="card-body">
-                <h2 class="display-6 fw-bold text-primary">@ViewBag.VeterinerSayisi</h2>
-                <p class="card-text fw-semibold">Uzman Veteriner Hekim</p>
+<div class="p-5 mb-4 hero-pati">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <span class="badge rounded-pill px-3 py-2 mb-3" style="background-color: #ff8fab; color: white; font-size: 0.9rem;">
+                7/24 Sevgi Dolu Veteriner Bakımı
+            </span>
+            <h1 class="display-5 fw-bold mb-3" style="color: #2b3a4a;">
+                Minik Dostlarınız <span style="color: #fb6f92;">PatiVet</span> Güvencesinde
+            </h1>
+            <p class="fs-5 text-secondary mb-4">
+                Uzman veteriner hekim kadromuzla aşı takibi, muayene ve online randevu işlemlerinizi saniyeler içinde kolayca planlayın.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Randevular" asp-action="Create" class="btn btn-success btn-lg px-4 shadow-sm">
+                    + Hemen Randevu Al
+                </a>
+                <a asp-controller="Hizmetler" asp-action="Index" class="btn btn-primary btn-lg px-4 shadow-sm">
+                    Hizmetlerimizi İncele
+                </a>
             </div>
         </div>
-    </div>
-    <div class="col-md-3 mb-3">
-        <div class="card border-success h-100 shadow-sm">
-            <div class="card-body">
-                <h2 class="display-6 fw-bold text-success">@ViewBag.HizmetSayisi</h2>
-                <p class="card-text fw-semibold">Klinik Hizmet Türü</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3 mb-3">
-        <div class="card border-info h-100 shadow-sm">
-            <div class="card-body">
-                <h2 class="display-6 fw-bold text-info">@ViewBag.HayvanSayisi</h2>
-                <p class="card-text fw-semibold">Kayıtlı Minik Dost</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3 mb-3">
-        <div class="card border-warning h-100 shadow-sm">
-            <div class="card-body">
-                <h2 class="display-6 fw-bold text-warning">@ViewBag.RandevuSayisi</h2>
-                <p class="card-text fw-semibold">Planlanan Randevu</p>
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle shadow"
+                 style="width: 170px; height: 170px; background: linear-gradient(135deg, #6ec1e4, #ff8fab);">
+                <svg width="105" height="105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="18" cy="23" rx="4.5" ry="6.2" fill="#ffffff"/>
+                    <ellipse cx="27.5" cy="17.5" rx="4.5" ry="6.2" fill="#ffffff"/>
+                    <ellipse cx="37.5" cy="17.5" rx="4.5" ry="6.2" fill="#ffffff"/>
+                    <ellipse cx="46" cy="23.5" rx="4.5" ry="6.2" fill="#ffffff"/>
+                    <path d="M19.5 40.5C19.5 34.2 25.1 29.8 32 29.8C38.9 29.8 44.5 34.2 44.5 40.5C44.5 45.2 40.8 48.5 36.6 48.5C34.7 48.5 33.4 47.4 32 47.4C30.6 47.4 29.3 48.5 27.4 48.5C23.2 48.5 19.5 45.2 19.5 40.5Z" fill="#ffffff"/>
+                </svg>
             </div>
         </div>
     </div>
 </div>
 
-@if (hizmetler != null && hizmetler.Any())
-{
-    <h3 class="mb-3">Öne Çıkan Klinik Hizmetlerimiz</h3>
-    <div class="row">
-        @foreach (var h in hizmetler)
-        {
-            <div class="col-md-3 mb-3">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">@h.Ad</h5>
-                        <p class="card-text small text-muted">@h.Aciklama</p>
-                    </div>
-                    <div class="card-footer bg-white fw-bold text-end text-success">
-                        @h.Ucret.ToString("N2") ₺
-                    </div>
-                </div>
-            </div>
-        }
+<div class="row g-4 text-center">
+    <div class="col-md-3">
+        <div class="card card-pati h-100 p-4" style="background-color: #e3f4fc;">
+            <h2 class="fw-bold" style="color: #3da5d9;">@ViewBag.VeterinerSayisi</h2>
+            <p class="mb-0 fw-semibold text-secondary">Uzman Veteriner</p>
+        </div>
     </div>
-}
+    <div class="col-md-3">
+        <div class="card card-pati h-100 p-4" style="background-color: #ffe5ec;">
+            <h2 class="fw-bold" style="color: #fb6f92;">@ViewBag.HizmetSayisi</h2>
+            <p class="mb-0 fw-semibold text-secondary">Klinik Hizmeti</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-pati h-100 p-4" style="background-color: #e3f4fc;">
+            <h2 class="fw-bold" style="color: #3da5d9;">@ViewBag.HayvanSayisi</h2>
+            <p class="mb-0 fw-semibold text-secondary">Kayıtlı Dostumuz</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-pati h-100 p-4" style="background-color: #ffe5ec;">
+            <h2 class="fw-bold" style="color: #fb6f92;">@ViewBag.RandevuSayisi</h2>
+            <p class="mb-0 fw-semibold text-secondary">Planlanan Randevu</p>
+        </div>
+    </div>
+</div>

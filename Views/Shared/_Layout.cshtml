@@ -1,14 +1,59 @@
-﻿<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>PatiVet Klinik</title>
-<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /></head><body>
-<nav class="navbar navbar-expand-sm navbar-dark bg-primary mb-3"><div class="container">
-<a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">🐾 PatiVet Klinik</a>
-<div class="navbar-collapse collapse d-sm-inline-flex justify-content-between"><ul class="navbar-nav flex-grow-1">
-<li class="nav-item"><a class="nav-link text-white" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
-<li class="nav-item"><a class="nav-link text-white" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></li>
-<li class="nav-item"><a class="nav-link text-white" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a></li>
-<li class="nav-item"><a class="nav-link text-white" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlar</a></li>
-<li class="nav-item"><a class="nav-link text-white fw-bold" asp-controller="Randevular" asp-action="Index">Randevular</a></li>
-</ul><partial name="_LoginPartial" /></div></div></nav>
-<div class="container">@RenderBody()</div>
-<script src="~/lib/jquery/dist/jquery.min.js"></script><script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>@await RenderSectionAsync("Scripts", required: false)
-</body></html>
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PatiVet Klinik</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff8fab'/%3E%3Cellipse cx='19' cy='23' rx='4.5' ry='6' fill='white'/%3E%3Cellipse cx='28' cy='18' rx='4.5' ry='6' fill='white'/%3E%3Cellipse cx='37' cy='18' rx='4.5' ry='6' fill='white'/%3E%3Cellipse cx='45' cy='24' rx='4.5' ry='6' fill='white'/%3E%3Cpath d='M20 39c0-6 6-10 12-10s12 4 12 10c0 5-4 8-8 8-2 0-3-1-4-1s-2 1-4 1c-4 0-8-3-8-8z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark navbar-pati mb-4">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="30" fill="#ffffff" fill-opacity="0.25"/>
+                        <ellipse cx="18" cy="23" rx="4.5" ry="6.2" fill="#ffffff"/>
+                        <ellipse cx="27.5" cy="17.5" rx="4.5" ry="6.2" fill="#ffffff"/>
+                        <ellipse cx="37.5" cy="17.5" rx="4.5" ry="6.2" fill="#ffffff"/>
+                        <ellipse cx="46" cy="23.5" rx="4.5" ry="6.2" fill="#ffffff"/>
+                        <path d="M19.5 40.5C19.5 34.2 25.1 29.8 32 29.8C38.9 29.8 44.5 34.2 44.5 40.5C44.5 45.2 40.8 48.5 36.6 48.5C34.7 48.5 33.4 47.4 32 47.4C30.6 47.4 29.3 48.5 27.4 48.5C23.2 48.5 19.5 45.2 19.5 40.5Z" fill="#ffffff"/>
+                    </svg>
+                    <span>PatiVet Klinik</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 gap-1">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlar</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Randevular" asp-action="Index">Randevular</a></li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container flex-grow-1 pb-4">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-pati text-muted py-3 mt-auto">
+        <div class="container text-center small">
+            &copy; 2026 - <strong>PatiVet Veteriner Kliniği</strong> Randevu ve Hasta Takip Sistemi
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

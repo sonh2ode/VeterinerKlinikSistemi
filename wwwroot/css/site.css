@@ -1,31 +1,131 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+﻿:root {
+    --pati-blue: #6ec1e4;
+    --pati-blue-dark: #3da5d9;
+    --pati-blue-soft: #eef8fc;
+    --pati-pink: #ff8fab;
+    --pati-pink-dark: #fb6f92;
+    --pati-pink-soft: #fff0f5;
+    --pati-text: #2b3a4a;
 }
 
 body {
-  margin-bottom: 60px;
+    background: linear-gradient(180deg, var(--pati-blue-soft) 0%, #ffffff 45%, var(--pati-pink-soft) 100%);
+    min-height: 100vh;
+    color: var(--pati-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Ust Menu (Acik Mavi -> Pembe gecisli) */
+.navbar-pati {
+    background: linear-gradient(90deg, var(--pati-blue-dark) 0%, var(--pati-blue) 55%, var(--pati-pink) 100%) !important;
+    box-shadow: 0 4px 14px rgba(110, 193, 228, 0.25);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.navbar-pati .navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-pati .nav-link {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-weight: 500;
+    border-radius: 20px;
+    padding: 6px 14px !important;
+    transition: all 0.2s ease;
+}
+
+.navbar-pati .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff !important;
+}
+
+/* Butonlar */
+.btn-primary {
+    background-color: var(--pati-blue-dark);
+    border-color: var(--pati-blue-dark);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #2b8cbe;
+    border-color: #2b8cbe;
+}
+
+.btn-success {
+    background-color: var(--pati-pink-dark);
+    border-color: var(--pati-pink-dark);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background-color: #e0577b;
+    border-color: #e0577b;
+}
+
+.btn-warning {
+    background-color: #ffd166;
+    border-color: #ffd166;
+    color: #2b3a4a;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-danger {
+    background-color: #ff6b8b;
+    border-color: #ff6b8b;
+    border-radius: 8px;
+}
+
+/* Tablolar ve Kartlar */
+.table {
+    background-color: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(61, 165, 217, 0.08);
+}
+
+.table thead, .table-dark {
+    background: linear-gradient(90deg, var(--pati-blue-dark), var(--pati-pink)) !important;
+    color: #ffffff !important;
+}
+
+.table thead th {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: none;
+    padding: 13px 16px;
+}
+
+.table tbody td {
+    padding: 12px 16px;
+    vertical-align: middle;
+}
+
+.card-pati {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.card-pati:hover {
+    transform: translateY(-3px);
+}
+
+.hero-pati {
+    background: linear-gradient(135deg, #dff3fc 0%, #ffe6ef 100%);
+    border: 2px solid #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(251, 111, 146, 0.12);
+}
+
+.footer-pati {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-top: 1px solid #f3dce5;
 }

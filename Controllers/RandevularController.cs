@@ -46,12 +46,52 @@ public class RandevularController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Randevu r)
     {
+        ModelState.Remove("EvcilHayvan");
+        ModelState.Remove("Veteriner");
+        ModelState.Remove("Hizmet");
+
+        if (r.RandevuTarihi < DateTime.Now)
+            ModelState.AddModelError("RandevuTarihi", "Geçmiş bir tarih veya saate randevu oluşturulamaz!");
+
         if (await _c.Randevular.AnyAsync(x => x.VeterinerId == r.VeterinerId && x.RandevuTarihi == r.RandevuTarihi))
             ModelState.AddModelError("", "Bu veterinerin seçilen saatte başka randevusu var!");
 
         if (ModelState.IsValid)
         {
             _c.Add(r);
+            await _c.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+        Doldur(r);
+        return View(r);
+    }
+
+    public async Task<IActionResult> Edit(int? id)
+    {
+        if (id == null) return NotFound();
+        var r = await _c.Randevular.FindAsync(id);
+        if (r == null) return NotFound();
+        Doldur(r);
+        return View(r);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, Randevu r)
+    {
+        if (id != r.Id) return NotFound();
+        ModelState.Remove("EvcilHayvan");
+        ModelState.Remove("Veteriner");
+        ModelState.Remove("Hizmet");
+
+        if (r.RandevuTarihi < DateTime.Now)
+            ModelState.AddModelError("RandevuTarihi", "Geçmiş bir tarih veya saate randevu güncellenemez!");
+
+        if (await _c.Randevular.AnyAsync(x => x.Id != r.Id && x.VeterinerId == r.VeterinerId && x.RandevuTarihi == r.RandevuTarihi))
+            ModelState.AddModelError("", "Bu veterinerin seçilen saatte başka bir randevusu bulunuyor!");
+
+        if (ModelState.IsValid)
+        {
+            _c.Update(r);
             await _c.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }

@@ -28,7 +28,7 @@
             <th>Evcil Hayvan</th>
             <th>Veteriner Hekim</th>
             <th>Hizmet</th>
-            <th>İşlem</th>
+            <th>İşlemler</th>
         </tr>
     </thead>
     <tbody>
@@ -39,7 +39,10 @@
             <td>@item.EvcilHayvan?.Ad (@item.EvcilHayvan?.SahipAdSoyad)</td>
             <td>@item.Veteriner?.AdSoyad</td>
             <td>@item.Hizmet?.Ad</td>
-            <td><a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">İptal Et</a></td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">İptal Et</a>
+            </td>
         </tr>
     }
     </tbody>
