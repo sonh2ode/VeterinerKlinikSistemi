@@ -35,6 +35,7 @@ else
 }
 
 app.UseHttpsRedirection();
+app.UseStatusCodePagesWithReExecute("/Home/SayfaBulunamadi");
 app.UseRouting();
 
 app.UseAuthorization();
@@ -55,5 +56,6 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
 
 

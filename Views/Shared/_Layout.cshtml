@@ -28,12 +28,12 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1 gap-1">
-                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlar</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Randevular" asp-action="Index">Randevular</a></li>
-                        @if (User.IsInRole("Admin")) { <li class="nav-item"><a class="nav-link" href="/api/KlinikApi/ozet" target="_blank">API (JSON)</a></li> }
+                        <li class="nav-item"><a class="nav-link text-nowrap" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                        <li class="nav-item"><a class="nav-link text-nowrap" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></li>
+                        <li class="nav-item"><a class="nav-link text-nowrap" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a></li>
+                        <li class="nav-item"><a class="nav-link text-nowrap" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlar</a></li>
+                        <li class="nav-item"><a class="nav-link text-nowrap" asp-controller="Randevular" asp-action="Index">Randevular</a></li>
+                        @if (User.IsInRole("Admin")) { <li class="nav-item"><a class="nav-link text-nowrap" href="/api/KlinikApi/ozet" target="_blank">API (JSON)</a></li> }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
@@ -58,6 +58,8 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+
+
 
 
 
