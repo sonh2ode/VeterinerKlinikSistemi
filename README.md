@@ -1,31 +1,29 @@
-﻿# PatiVet - Veteriner Klinigi Randevu ve Hasta Takip Sistemi
+﻿# PatiVet - Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
-Bu proje, **Sakarya Universitesi Web Programlama** dersi kapsaminda **.NET Core MVC**, **Entity Framework Core**, **ASP.NET Core Identity** ve **SQL Server LocalDB** kullanilarak gelistirilmistir.
+Bu proje, **Sakarya Üniversitesi – ISE309 Web Programlama (1. Öğretim A Grubu)** dersi kapsamında **ASP.NET Core MVC**, **Entity Framework Core**, **ASP.NET Core Identity**, **SQL Server LocalDB** ve **MCP (Model Context Protocol)** kullanılarak geliştirilmiştir.
 
-## One Cikan Ozellikler
-- **Rol Bazli Yetkilendirme:** Admin ve Uye rolleri ile sayfa ve arayuz erisim kisitlamalari.
-- **Otomatik Baslangic Verileri (DbSeeder):** Admin hesabi, roller, ornek veterinerler, hizmetler ve hastalar otomatik olusturulur.
-- **Cakisma Kontrollu Randevu Sistemi:** Mukerrer ve gecmis tarihli randevulari engelleyen is kurallari.
-- **CRUD ve LINQ Arama/Filtreleme:** Tum modullerde ekleme, listeleme, guncelleme, silme ve LINQ filtreleme.
-- **LINQ Destekli REST API:** /api/KlinikApi/ozet ucu uzerinden JSON formatinda klinik ozeti (menu linki yalnizca Admin rolune gorunur).
-- **Form Validasyonlari:** DataAnnotations ve jQuery Validation Unobtrusive ile Turkce dogrulama mesajlari.
-- **Ozel 404 ve Bildirimler:** Pati temali ozel 404 sayfasi ve TempData tabanli basari/hata bildirimleri.
+## Öğrenci Bilgileri
+* **Ad Soyad:** Sonay Sude Savcı
+* **Öğrenci No:** b241200069
+* **Ders / Grup:** ISE309 Web Programlama – 1. Öğretim A Grubu
 
-## Kullanilan Teknolojiler
-- .NET Core MVC, C#, LINQ, REST API
-- Entity Framework Core, SQL Server LocalDB
-- ASP.NET Core Identity
-- Razor Views, Bootstrap 5, jQuery Validation
+## Öne Çıkan Özellikler
+* **3 Rol Bazlı Yetkilendirme:** `Admin`, `Veteriner` ve `Uye` rolleri ile sayfa ve işlem kısıtlamaları.
+* **Otomatik Başlangıç Verileri (DbSeeder):** Roller, Admin ve Veteriner hesapları, örnek veterinerler, hizmetler ve ilaçlar uygulama açılışında otomatik oluşturulur.
+* **Çakışma Kontrollü Randevu ve Muayene Takibi:** Mükerrer ve geçmiş tarihli randevu engelleme, randevu `Durum` ve `MuayeneNotu` takibi.
+* **Aşı Kayıtları Modülü:** Yalnızca `Veteriner` rolüne özel aşı kayıtları CRUD yönetimi.
+* **Ortak Servis Katmanı (`KlinikServisi`) ve REST API:** MVC, REST API (`/api/KlinikApi/ozet`) ve MCP araçları ortak servis katmanı üzerinden çalışır.
+* **MCP Sunucusu (`/mcp`):** Yapay zekâ asistanlarının çağırabileceği `uygun_saatler`, `asi_takvimi` ve `randevu_olustur` araçları.
+* **Form Doğrulamaları ve Bildirimler:** DataAnnotations ile Türkçe doğrulama mesajları, özel 404 sayfası ve TempData bildirimleri.
 
-## Varsayilan Giris Bilgileri
-- **Admin:** b241200069@sakarya.edu.tr / sau
-- **Uye:** Kayit ol sayfasindan yeni hesap olusturulabilir.
+## Kullanılan Teknolojiler
+* .NET Core MVC, C#, LINQ, REST API
+* Entity Framework Core, SQL Server LocalDB
+* ASP.NET Core Identity
+* ModelContextProtocol.AspNetCore (MCP Sunucusu)
+* Razor Views, Bootstrap 5, jQuery Validation
 
-## Kurulum ve Calistirma
-1. git clone https://github.com/sonh2ode/VeterinerKlinikSistemi.git
-2. cd VeterinerKlinikSistemi
-3. dotnet ef database update
-4. dotnet run
-
-
-
+## Varsayılan Giriş Bilgileri
+* **Admin:** `b241200069@sakarya.edu.tr` / Şifre: `sau`
+* **Veteriner:** `veteriner@pativet.com` / Şifre: `Vet123!`
+* **Üye:** Kayıt Ol sayfasından yeni kullanıcı oluşturulabilir (otomatik `Uye` rolü atanır).
