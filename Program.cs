@@ -58,6 +58,7 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.MapRazorPages();
-app.MapMcp("/mcp").RequireAuthorization();
+app.MapMcp("/mcp").AllowAnonymous();
 
 app.Run();
+
