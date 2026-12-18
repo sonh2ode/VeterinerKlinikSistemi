@@ -1,0 +1,54 @@
+﻿@page
+@model VeterinerKlinikSistemi.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm p-4" style="border-radius: 20px;">
+                <h2 class="text-center fw-bold mb-2" style="color: #1f4e78;">Giriş Yap</h2>
+                <p class="text-center text-muted mb-4">Hesabınızla giriş yapın.</p>
+
+                <form id="account" method="post" autocomplete="on">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Email" type="email" class="form-control" autocomplete="username" placeholder="ornek@pativet.com" />
+                        <label asp-for="Input.Email">E-posta</label>
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Password" type="password" class="form-control" autocomplete="current-password" placeholder="Şifre" />
+                        <label asp-for="Input.Password">Şifre</label>
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        <label class="form-check-label" asp-for="Input.RememberMe">Beni hatırla</label>
+                    </div>
+
+                    <button id="login-submit" type="submit" class="w-100 btn btn-lg text-white rounded-pill shadow-sm" style="background: linear-gradient(90deg, #3fa9f5 0%, #e83e8c 100%);">
+                        Giriş Yap
+                    </button>
+
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="/Identity/Account/ForgotPassword" class="btn btn-outline-secondary rounded-pill btn-sm">
+                            Şifremi Unuttum
+                        </a>
+                        <a href="/Identity/Account/Register" class="btn btn-outline-primary rounded-pill btn-sm">
+                            Yeni Üye Olarak Kayıt Ol
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

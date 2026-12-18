@@ -30,11 +30,20 @@ public static class DbSeeder
                 Email = adminEmail,
                 EmailConfirmed = true
             };
-            var sonuc = await userManager.CreateAsync(adminUser, "Admin123!");
-            if (sonuc.Succeeded)
-            {
-                await userManager.AddToRoleAsync(adminUser, "Admin");
-            }
+            await userManager.CreateAsync(adminUser, "Admin123!");
+        }
+        else
+        {
+            adminUser.UserName = adminEmail;
+            adminUser.EmailConfirmed = true;
+            await userManager.UpdateAsync(adminUser);
+            var token = await userManager.GeneratePasswordResetTokenAsync(adminUser);
+            await userManager.ResetPasswordAsync(adminUser, token, "Admin123!");
+        }
+
+        if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
+        {
+            await userManager.AddToRoleAsync(adminUser, "Admin");
         }
 
         if (!context.Veterinerler.Any())

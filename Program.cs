@@ -11,7 +11,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
-    .AddRoles<IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>();
+    .AddRoles<IdentityRole>().AddErrorDescriber<TurkceIdentityErrorDescriber>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -56,6 +57,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
 
 
 
