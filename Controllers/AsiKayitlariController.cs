@@ -7,7 +7,7 @@ using VeterinerKlinikSistemi.Models;
 
 namespace VeterinerKlinikSistemi.Controllers;
 
-[Authorize]
+[Authorize(Roles = "Veteriner")]
 public class AsiKayitlariController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -30,7 +30,7 @@ public class AsiKayitlariController : Controller
         return View(await sorgu.OrderByDescending(a => a.YapildigiTarih).ToListAsync());
     }
 
-    [Authorize(Roles = "Admin,Veteriner")]
+    [Authorize(Roles = "Veteriner")]
     public IActionResult Create()
     {
         ViewData["EvcilHayvanId"] = new SelectList(_context.EvcilHayvanlar, "Id", "Ad");
@@ -39,7 +39,7 @@ public class AsiKayitlariController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [Authorize(Roles = "Admin,Veteriner")]
+    [Authorize(Roles = "Veteriner")]
     public async Task<IActionResult> Create(AsiKaydi asiKaydi)
     {
         if (ModelState.IsValid)
@@ -53,7 +53,7 @@ public class AsiKayitlariController : Controller
         return View(asiKaydi);
     }
 
-    [Authorize(Roles = "Admin,Veteriner")]
+    [Authorize(Roles = "Veteriner")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null) return NotFound();
@@ -66,7 +66,7 @@ public class AsiKayitlariController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [Authorize(Roles = "Admin,Veteriner")]
+    [Authorize(Roles = "Veteriner")]
     public async Task<IActionResult> Edit(int id, AsiKaydi asiKaydi)
     {
         if (id != asiKaydi.Id) return NotFound();
@@ -82,7 +82,7 @@ public class AsiKayitlariController : Controller
         return View(asiKaydi);
     }
 
-    [Authorize(Roles = "Admin,Veteriner")]
+    [Authorize(Roles = "Veteriner")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null) return NotFound();
@@ -93,7 +93,7 @@ public class AsiKayitlariController : Controller
 
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    [Authorize(Roles = "Admin,Veteriner")]
+    [Authorize(Roles = "Veteriner")]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var asiKaydi = await _context.AsiKayitlari.FindAsync(id);
@@ -106,3 +106,4 @@ public class AsiKayitlariController : Controller
         return RedirectToAction(nameof(Index));
     }
 }
+

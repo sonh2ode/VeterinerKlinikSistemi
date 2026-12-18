@@ -18,7 +18,7 @@ Bu proje, **Sakarya Universitesi Web Programlama** dersi kapsaminda **.NET Core 
 - Razor Views, Bootstrap 5, jQuery Validation
 
 ## Varsayilan Giris Bilgileri
-- **Admin:** admin@pativet.com / Admin123!
+- **Admin:** b241200069@sakarya.edu.tr / sau
 - **Uye:** Kayit ol sayfasindan yeni hesap olusturulabilir.
 
 ## Kurulum ve Calistirma
@@ -26,3 +26,4 @@ Bu proje, **Sakarya Universitesi Web Programlama** dersi kapsaminda **.NET Core 
 2. cd VeterinerKlinikSistemi
 3. dotnet ef database update
 4. dotnet run
+

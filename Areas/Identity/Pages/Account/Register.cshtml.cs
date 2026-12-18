@@ -34,7 +34,7 @@ namespace VeterinerKlinikSistemi.Areas.Identity.Pages.Account
             public string Email { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "Şifre zorunludur.")]
-            [StringLength(100, ErrorMessage = "{0} en az {2} ve en fazla {1} karakter olmalıdır.", MinimumLength = 6)]
+            [StringLength(100, ErrorMessage = "{0} en az {2} ve en fazla {1} karakter olmalıdır.", MinimumLength = 3)]
             [DataType(DataType.Password)]
             [Display(Name = "Şifre")]
             public string Password { get; set; } = string.Empty;
@@ -86,3 +86,4 @@ namespace VeterinerKlinikSistemi.Areas.Identity.Pages.Account
         }
     }
 }
+

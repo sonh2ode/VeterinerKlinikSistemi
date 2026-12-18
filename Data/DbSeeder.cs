@@ -21,9 +21,9 @@ public static class DbSeeder
             }
         }
 
-        // 1. Admin (Yönerge formatı: ogrencinumarasi@sakarya.edu.tr / sau)
+        // 1. Admin (Yönerge formatı: b241200069@sakarya.edu.tr / sau)
         // Kendi öğrenci numaranı buraya yazmayı unutma!
-        await KullaniciOlusturAsync(userManager, "ogrencinumarasi@sakarya.edu.tr", "sau", "Admin");
+        await KullaniciOlusturAsync(userManager, "b241200069@sakarya.edu.tr", "sau", "Admin");
 
         // Mevcut demo Admin hesabı (geriye dönük uyumluluk için)
         await KullaniciOlusturAsync(userManager, "admin@pativet.com", "Admin123!", "Admin");
@@ -78,7 +78,8 @@ public static class DbSeeder
                 Email = email,
                 EmailConfirmed = true
             };
-            await userManager.CreateAsync(user, sifre);
+            var createResult = await userManager.CreateAsync(user, sifre);
+            if (!createResult.Succeeded) return;
         }
         else
         {
@@ -95,3 +96,6 @@ public static class DbSeeder
         }
     }
 }
+
+
+
