@@ -11,7 +11,8 @@ public static class DbSeeder
         var userManager = serviceProvider.GetRequiredService<UserManager<IdentityUser>>();
         var context = serviceProvider.GetRequiredService<ApplicationDbContext>();
 
-        string[] roller = { "Admin", "Uye" };
+        // 3 zorunlu rol: Admin, Veteriner, Uye
+        string[] roller = { "Admin", "Veteriner", "Uye" };
         foreach (var rol in roller)
         {
             if (!await roleManager.RoleExistsAsync(rol))
@@ -20,31 +21,15 @@ public static class DbSeeder
             }
         }
 
-        var adminEmail = "admin@pativet.com";
-        var adminUser = await userManager.FindByEmailAsync(adminEmail);
-        if (adminUser == null)
-        {
-            adminUser = new IdentityUser
-            {
-                UserName = adminEmail,
-                Email = adminEmail,
-                EmailConfirmed = true
-            };
-            await userManager.CreateAsync(adminUser, "Admin123!");
-        }
-        else
-        {
-            adminUser.UserName = adminEmail;
-            adminUser.EmailConfirmed = true;
-            await userManager.UpdateAsync(adminUser);
-            var token = await userManager.GeneratePasswordResetTokenAsync(adminUser);
-            await userManager.ResetPasswordAsync(adminUser, token, "Admin123!");
-        }
+        // 1. Admin (Yönerge formatı: ogrencinumarasi@sakarya.edu.tr / sau)
+        // Kendi öğrenci numaranı buraya yazmayı unutma!
+        await KullaniciOlusturAsync(userManager, "ogrencinumarasi@sakarya.edu.tr", "sau", "Admin");
 
-        if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
-        {
-            await userManager.AddToRoleAsync(adminUser, "Admin");
-        }
+        // Mevcut demo Admin hesabı (geriye dönük uyumluluk için)
+        await KullaniciOlusturAsync(userManager, "admin@pativet.com", "Admin123!", "Admin");
+
+        // 2. Örnek Veteriner hesabı
+        await KullaniciOlusturAsync(userManager, "veteriner@pativet.com", "Vet123!", "Veteriner");
 
         if (!context.Veterinerler.Any())
         {
@@ -75,6 +60,38 @@ public static class DbSeeder
                 new EvcilHayvan { Ad = "Boncuk", Tur = "Kuş", Cins = "Muhabbet Kuşu", Yas = 1, SahipAdSoyad = "Elif Şahin", SahipTelefon = "0543 444 55 66" }
             );
             await context.SaveChangesAsync();
+        }
+    }
+
+    private static async Task KullaniciOlusturAsync(
+        UserManager<IdentityUser> userManager,
+        string email,
+        string sifre,
+        string rol)
+    {
+        var user = await userManager.FindByEmailAsync(email);
+        if (user == null)
+        {
+            user = new IdentityUser
+            {
+                UserName = email,
+                Email = email,
+                EmailConfirmed = true
+            };
+            await userManager.CreateAsync(user, sifre);
+        }
+        else
+        {
+            user.UserName = email;
+            user.EmailConfirmed = true;
+            await userManager.UpdateAsync(user);
+            var token = await userManager.GeneratePasswordResetTokenAsync(user);
+            await userManager.ResetPasswordAsync(user, token, sifre);
+        }
+
+        if (!await userManager.IsInRoleAsync(user, rol))
+        {
+            await userManager.AddToRoleAsync(user, rol);
         }
     }
 }

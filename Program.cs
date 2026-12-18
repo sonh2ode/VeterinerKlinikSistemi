@@ -15,6 +15,9 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddScoped<VeterinerKlinikSistemi.Services.KlinikServisi>();
+builder.Services.AddMcpServer().WithHttpTransport().WithToolsFromAssembly();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -57,6 +60,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
 
 
 

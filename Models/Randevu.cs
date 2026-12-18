@@ -28,4 +28,12 @@ public class Randevu
     [StringLength(250, ErrorMessage = "Not alanı en fazla 250 karakter olabilir.")]
     [Display(Name = "Şikayet / Not")]
     public string? Notlar { get; set; }
+
+    [StringLength(30)]
+    [Display(Name = "Durum")]
+    public string Durum { get; set; } = "Bekliyor";
+
+    [StringLength(500, ErrorMessage = "Muayene notu en fazla 500 karakter olabilir.")]
+    [Display(Name = "Muayene Notu")]
+    public string? MuayeneNotu { get; set; }
 }

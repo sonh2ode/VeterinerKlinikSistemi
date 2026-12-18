@@ -224,6 +224,39 @@ namespace VeterinerKlinikSistemi.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("VeterinerKlinikSistemi.Models.AsiKaydi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AsiAdi")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("EvcilHayvanId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notlar")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<DateTime?>("SonrakiDozTarihi")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("YapildigiTarih")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EvcilHayvanId");
+
+                    b.ToTable("AsiKayitlari");
+                });
+
             modelBuilder.Entity("VeterinerKlinikSistemi.Models.EvcilHayvan", b =>
                 {
                     b.Property<int>("Id")
@@ -296,11 +329,20 @@ namespace VeterinerKlinikSistemi.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Durum")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
                     b.Property<int>("EvcilHayvanId")
                         .HasColumnType("int");
 
                     b.Property<int>("HizmetId")
                         .HasColumnType("int");
+
+                    b.Property<string>("MuayeneNotu")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Notlar")
                         .HasMaxLength(250)
@@ -400,6 +442,17 @@ namespace VeterinerKlinikSistemi.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("VeterinerKlinikSistemi.Models.AsiKaydi", b =>
+                {
+                    b.HasOne("VeterinerKlinikSistemi.Models.EvcilHayvan", "EvcilHayvan")
+                        .WithMany()
+                        .HasForeignKey("EvcilHayvanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EvcilHayvan");
                 });
 
             modelBuilder.Entity("VeterinerKlinikSistemi.Models.Randevu", b =>
