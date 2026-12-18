@@ -28,3 +28,4 @@ Bu proje, **Sakarya Universitesi Web Programlama** dersi kapsaminda **.NET Core 
 4. dotnet run
 
 
+
