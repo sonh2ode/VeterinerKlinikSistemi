@@ -27,3 +27,4 @@ Bu proje, **Sakarya Universitesi Web Programlama** dersi kapsaminda **.NET Core 
 3. dotnet ef database update
 4. dotnet run
 
+
